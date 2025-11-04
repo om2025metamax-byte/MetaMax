@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METAMAX - Encontre sua Faculdade Ideal</title>
+    <style>
+        :root {
+            --color-primary: #2a9d8f;
+            --color-secondary: #264653;
+            --color-accent: #e76f51;
+            --color-light: #f4f4f4;
+            --color-white: #ffffff;
+            --color-text: #333;
+            --color-border: #ddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-light);
+            color: var(--color-text);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: var(--color-white);
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: var(--color-secondary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--color-white);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--color-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--color-white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--color-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--color-primary);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: var(--color-primary);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Jogo */
+        #game-canvas {
+            border: 3px solid var(--color-primary);
+            display: block;
+            margin: 1rem auto;
+            background: linear-gradient(to bottom, #87ceeb 0%, #b0e0e6 100%);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .game-controls {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .game-btn {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0 0.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .game-btn:hover {
+            background-color: var(--color-secondary);
+        }
+
+        #score {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Formulário */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-secondary);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--color-border);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .submit-btn {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--color-secondary);
+        }
+
+        /* Tabela de Universidades */
+        .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-container select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th {
+            background-color: var(--color-secondary);
+            color: var(--color-white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        tr:hover {
+            background-color: #f8f8f8;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-publica {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .badge-privada {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+
+        /* Sobre nós */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .about-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 8px;
+        }
+
+        .about-item h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background-color: var(--color-secondary);
+            color: var(--color-white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .message {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .nav-content { flex-direction: column; gap: 0.5rem; }
+            .filter-container { flex-direction: column; }
+            table { font-size: 0.9rem; }
+            th, td { padding: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🎓 METAMAX</h1>
+            <p class="subtitle">Descubra as melhores faculdades e cursos mais próximos de você!</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-content">
+            <button class="nav-btn active" onclick="showSection('inicio')">Início</button>
+            <button class="nav-btn" onclick="showSection('jogo')">Jogo</button>
+            <button class="nav-btn" onclick="showSection('universidades')">Universidades</button>
+            <button class="nav-btn" onclick="showSection('formulario')">Cadastro</button>
+            <button class="nav-btn" onclick="showSection('sobre')">Sobre Nós</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Seção Início -->
+        <section id="inicio" class="active">
+            <div class="card">
+                <h2>Bem-vindo ao METAMAX! 🚀</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    O <strong>METAMAX</strong> é sua plataforma completa para encontrar a faculdade ideal! 
+                    Navegue por nossa base de dados com as melhores universidades brasileiras, 
+                    filtre por estado, cidade, curso e tipo (pública ou privada).
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-top: 1rem;">
+                    Explore nosso jogo educativo, cadastre-se para receber dicas personalizadas e 
+                    descubra qual instituição está mais próxima de você!
+                </p>
+                <div class="about-grid" style="margin-top: 2rem;">
+                    <div class="about-item">
+                        <div class="icon">📚</div>
+                        <h3>+60 Universidades</h3>
+                        <p>Instituições públicas e privadas de todo o Brasil</p>
+                    </div>
+                    <div class="about-item">
+                        <div class="icon">🎯</div>
+                        <h3>Filtros Inteligentes</h3>
+                        <p>Encontre por estado, cidade e área de conhecimento</p>
+                    </div>
+                    <div class="about-item">
+                        <div class="icon">🎮</div>
+                        <h3>Jogo Educativo</h3>
+                        <p>Aprenda brincando sobre o ensino superior</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Jogo -->
+        <section id="jogo">
+            <div class="card">
+                <h2>🎮 Jogo: Flappy Graduate!</h2>
+                <p style="margin-bottom: 1rem;">Clique ou pressione ESPAÇO para fazer o estudante voar! Desvie dos obstáculos e colete diplomas!</p>
+                <div id="score">Pontuação: 0 | Recorde: 0</div>
+                <canvas id="game-canvas" width="800" height="500"></canvas>
+                <div class="game-controls">
+                    <button class="game-btn" onclick="flap()">🎓 Voar!</button>
+                    <button class="game-btn" onclick="restartGame()">🔄 Reiniciar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Universidades -->
+        <section id="universidades">
+            <div class="card">
+                <h2>🏛️ Melhores Universidades do Brasil</h2>
+                <p style="margin-bottom: 1.5rem;">Explore nossa base de dados com as principais instituições de ensino superior do país</p>
+                
+                <div class="filter-container">
+                    <select id="filter-estado" onchange="filterUniversities()">
+                        <option value="">Todos os Estados</option>
+                    </select>
+                    <select id="filter-tipo" onchange="filterUniversities()">
+                        <option value="">Todos os Tipos</option>
+                        <option value="Pública">Pública</option>
+                        <option value="Privada">Privada</option>
+                    </select>
+                    <select id="filter-area" onchange="filterUniversities()">
+                        <option value="">Todas as Áreas</option>
+                    </select>
+                </div>
+
+                <table id="universities-table">
+                    <thead>
+                        <tr>
+                            <th>Universidade</th>
+                            <th>Estado</th>
+                            <th>Cidade</th>
+                            <th>Tipo</th>
+                            <th>Área Destaque</th>
+                        </tr>
+                    </thead>
+                    <tbody id="universities-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção Formulário -->
+        <section id="formulario">
+            <div class="card">
+                <h2>📝 Cadastro de Interesse</h2>
+                <p style="margin-bottom: 1.5rem;">Preencha o formulário para receber dicas personalizadas das faculdades mais próximas de você!</p>
+                
+                <div id="form-message" class="message"></div>
+                
+                <form id="interest-form" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="estado-form">Estado *</label>
+                        <select id="estado-form" name="estado" required>
+                            <option value="">Selecione seu estado</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cidade">Cidade *</label>
+                        <input type="text" id="cidade" name="cidade" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="area-interesse">Área de Interesse *</label>
+                        <select id="area-interesse" name="area" required>
+                            <option value="">Selecione uma área</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Enviar Cadastro</button>
+                </form>
+
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--color-border);">
+                    <h3>📋 Questionário sobre Seu Futuro Acadêmico</h3>
+                    <p style="margin-bottom: 1.5rem;">Responda nosso questionário completo e receba orientações personalizadas!</p>
+                    
+                    <div id="quiz-message" class="message"></div>
+                    
+                    <form id="future-quiz-form" onsubmit="submitQuiz(event)">
+                        <div class="form-group">
+                            <label>1. Qual é o seu nível de ensino atual? *</label>
+                            <select name="nivel" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="ensino-medio">Cursando Ensino Médio</option>
+                                <option value="concluiu-medio">Concluí o Ensino Médio</option>
+                                <option value="cursando-superior">Cursando Ensino Superior</option>
+                                <option value="pos-graduacao">Pós-graduação</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>2. Qual seu principal objetivo acadêmico? *</label>
+                            <select name="objetivo" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="graduacao">Ingressar na graduação</option>
+                                <option value="transferencia">Transferir de universidade</option>
+                                <option value="segunda-graduacao">Fazer segunda graduação</option>
+                                <option value="pos">Fazer pós-graduação</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>3. Qual área de conhecimento mais te interessa? *</label>
+                            <select name="area-futuro" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="exatas">Ciências Exatas e Tecnologia</option>
+                                <option value="biologicas">Ciências Biológicas e da Saúde</option>
+                                <option value="humanas">Ciências Humanas e Sociais</option>
+                                <option value="artes">Artes e Design</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>4. Você tem preferência por instituição pública ou privada? *</label>
+                            <select name="preferencia-tipo" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="publica">Pública (gratuita)</option>
+                                <option value="privada">Privada (paga)</option>
+                                <option value="ambas">Não tenho preferência</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>5. Qual a distância máxima que você está disposto a viajar para estudar? *</label>
+                            <select name="distancia" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="mesma-cidade">Na mesma cidade</option>
+                                <option value="regiao">Na mesma região (até 100km)</option>
+                                <option value="estado">No mesmo estado</option>
+                                <option value="qualquer">Em qualquer lugar do Brasil</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>6. Você já decidiu qual curso fazer? *</label>
+                            <select name="decisao-curso" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="sim-decidido">Sim, já estou decidido(a)</option>
+                                <option value="algumas-opcoes">Tenho algumas opções em mente</option>
+                                <option value="duvida">Ainda tenho muitas dúvidas</option>
+                                <option value="nao-decidido">Não, preciso de ajuda para decidir</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>7. O que é mais importante para você na escolha da faculdade? *</label>
+                            <select name="prioridade" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="qualidade">Qualidade de ensino e reputação</option>
+                                <option value="localizacao">Localização e proximidade</option>
+                                <option value="custo">Custo/benefício</option>
+                                <option value="infraestrutura">Infraestrutura e recursos</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>8. Comentários ou dúvidas adicionais:</label>
+                            <input type="text" name="comentarios" placeholder="Compartilhe suas dúvidas ou expectativas...">
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Enviar Questionário</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre -->
+        <section id="sobre">
+            <div class="card">
+                <h2>ℹ️ Sobre o METAMAX</h2>
+                <h3>Nossa Missão</h3>
+                <p style="line-height: 1.8;">
+                    O METAMAX foi criado para facilitar a vida de estudantes que buscam ingressar no ensino superior. 
+                    Nossa missão é democratizar o acesso à informação sobre as melhores instituições de ensino do Brasil, 
+                    ajudando você a encontrar a faculdade ideal de acordo com sua localização e área de interesse.
+                </p>
+
+                <h3>O que oferecemos</h3>
+                <div class="about-grid">
+                    <div class="about-item">
+                        <div class="icon">🗺️</div>
+                        <h3>Busca por Localização</h3>
+                        <p>Encontre universidades próximas à sua cidade</p>
+                    </div>
+                    <div class="about-item">
+                        <div class="icon">📊</div>
+                        <h3>Rankings Atualizados</h3>
+                        <p>Dados baseados em rankings nacionais e internacionais</p>
+                    </div>
+                    <div class="about-item">
+                        <div class="icon">💡</div>
+                        <h3>Dicas Personalizadas</h3>
+                        <p>Recomendações de acordo com seu perfil</p>
+                    </div>
+                </div>
+
+                <h3>Dados e Fontes</h3>
+                <p style="line-height: 1.8;">
+                    Nosso banco de dados é constantemente atualizado com informações de rankings nacionais e internacionais, 
+                    incluindo o QS World University Rankings, Times Higher Education e avaliações do MEC. 
+                    Trabalhamos para garantir que você tenha acesso às informações mais precisas e relevantes.
+                </p>
+
+                <h3>Contato</h3>
+                <p style="line-height: 1.8;">
+                    📧 Email: om2025metamax@gmail.com<br>
+                    📱 Telefone: (15) 99821-5637<br>
+                    📍 Endereço: Itapeva, SP - Brasil
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 METAMAX - Todos os direitos reservados</p>
+        <p style="margin-top: 0.5rem;">Encontre sua faculdade ideal com inteligência e praticidade</p>
+    </footer>
+
+    <script>
+        // Dados de universidades brasileiras
+        const universities = [
+            {name: "USP - Universidade de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Pública", area: "Medicina"},
+            {name: "USP - Universidade de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Pública", area: "Engenharia"},
+            {name: "USP - Universidade de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Pública", area: "Direito"},
+            {name: "USP - Universidade de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Pública", area: "Administração"},
+            {name: "UFRJ - Universidade Federal do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Pública", area: "Engenharia"},
+            {name: "UFRJ - Universidade Federal do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Pública", area: "Medicina"},
+            {name: "UFRJ - Universidade Federal do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Pública", area: "Arquitetura"},
+            {name: "UNICAMP - Universidade Estadual de Campinas", estado: "SP", cidade: "Campinas", tipo: "Pública", area: "Odontologia"},
+            {name: "UNICAMP - Universidade Estadual de Campinas", estado: "SP", cidade: "Campinas", tipo: "Pública", area: "Medicina"},
+            {name: "UNICAMP - Universidade Estadual de Campinas", estado: "SP", cidade: "Campinas", tipo: "Pública", area: "Engenharia"},
+            {name: "UNESP - Universidade Estadual Paulista", estado: "SP", cidade: "São Paulo", tipo: "Pública", area: "Odontologia"},
+            {name: "UNESP - Universidade Estadual Paulista", estado: "SP", cidade: "São Paulo", tipo: "Pública", area: "Medicina Veterinária"},
+            {name: "UNESP - Universidade Estadual Paulista", estado: "SP", cidade: "Botucatu", tipo: "Pública", area: "Medicina"},
+            {name: "UFMG - Universidade Federal de Minas Gerais", estado: "MG", cidade: "Belo Horizonte", tipo: "Pública", area: "Direito"},
+            {name: "UFMG - Universidade Federal de Minas Gerais", estado: "MG", cidade: "Belo Horizonte", tipo: "Pública", area: "Medicina"},
+            {name: "UFMG - Universidade Federal de Minas Gerais", estado: "MG", cidade: "Belo Horizonte", tipo: "Pública", area: "Engenharia"},
+            {name: "UFMG - Universidade Federal de Minas Gerais", estado: "MG", cidade: "Belo Horizonte", tipo: "Pública", area: "Arquitetura"},
+            {name: "UFRGS - Universidade Federal do Rio Grande do Sul", estado: "RS", cidade: "Porto Alegre", tipo: "Pública", area: "Design"},
+            {name: "UFRGS - Universidade Federal do Rio Grande do Sul", estado: "RS", cidade: "Porto Alegre", tipo: "Pública", area: "Medicina"},
+            {name: "UFRGS - Universidade Federal do Rio Grande do Sul", estado: "RS", cidade: "Porto Alegre", tipo: "Pública", area: "Engenharia"},
+            {name: "UFRGS - Universidade Federal do Rio Grande do Sul", estado: "RS", cidade: "Porto Alegre", tipo: "Pública", area: "Psicologia"},
+            {name: "UFSC - Universidade Federal de Santa Catarina", estado: "SC", cidade: "Florianópolis", tipo: "Pública", area: "Direito"},
+            {name: "UFSC - Universidade Federal de Santa Catarina", estado: "SC", cidade: "Florianópolis", tipo: "Pública", area: "Medicina"},
+            {name: "UFSC - Universidade Federal de Santa Catarina", estado: "SC", cidade: "Florianópolis", tipo: "Pública", area: "Engenharia"},
+            {name: "UnB - Universidade de Brasília", estado: "DF", cidade: "Brasília", tipo: "Pública", area: "Direito"},
+            {name: "UnB - Universidade de Brasília", estado: "DF", cidade: "Brasília", tipo: "Pública", area: "Medicina"},
+            {name: "UnB - Universidade de Brasília", estado: "DF", cidade: "Brasília", tipo: "Pública", area: "Relações Internacionais"},
+            {name: "UnB - Universidade de Brasília", estado: "DF", cidade: "Brasília", tipo: "Pública", area: "Arquitetura"},
+            {name: "UFPR - Universidade Federal do Paraná", estado: "PR", cidade: "Curitiba", tipo: "Pública", area: "Direito"},
+            {name: "UFPR - Universidade Federal do Paraná", estado: "PR", cidade: "Curitiba", tipo: "Pública", area: "Medicina"},
+            {name: "UFPR - Universidade Federal do Paraná", estado: "PR", cidade: "Curitiba", tipo: "Pública", area: "Engenharia"},
+            {name: "UNIFESP - Universidade Federal de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Pública", area: "Medicina"},
+            {name: "UNIFESP - Universidade Federal de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Pública", area: "Enfermagem"},
+            {name: "UFC - Universidade Federal do Ceará", estado: "CE", cidade: "Fortaleza", tipo: "Pública", area: "Engenharia"},
+            {name: "UFC - Universidade Federal do Ceará", estado: "CE", cidade: "Fortaleza", tipo: "Pública", area: "Medicina"},
+            {name: "UFC - Universidade Federal do Ceará", estado: "CE", cidade: "Fortaleza", tipo: "Pública", area: "Direito"},
+            {name: "UFBA - Universidade Federal da Bahia", estado: "BA", cidade: "Salvador", tipo: "Pública", area: "Artes"},
+            {name: "UFBA - Universidade Federal da Bahia", estado: "BA", cidade: "Salvador", tipo: "Pública", area: "Medicina"},
+            {name: "UFBA - Universidade Federal da Bahia", estado: "BA", cidade: "Salvador", tipo: "Pública", area: "Administração"},
+            {name: "UFPE - Universidade Federal de Pernambuco", estado: "PE", cidade: "Recife", tipo: "Pública", area: "Ciência da Computação"},
+            {name: "UFPE - Universidade Federal de Pernambuco", estado: "PE", cidade: "Recife", tipo: "Pública", area: "Medicina"},
+            {name: "UFPE - Universidade Federal de Pernambuco", estado: "PE", cidade: "Recife", tipo: "Pública", area: "Direito"},
+            {name: "UFV - Universidade Federal de Viçosa", estado: "MG", cidade: "Viçosa", tipo: "Pública", area: "Agronomia"},
+            {name: "UFV - Universidade Federal de Viçosa", estado: "MG", cidade: "Viçosa", tipo: "Pública", area: "Medicina Veterinária"},
+            {name: "UFV - Universidade Federal de Viçosa", estado: "MG", cidade: "Viçosa", tipo: "Pública", area: "Engenharia"},
+            {name: "UFSCar - Universidade Federal de São Carlos", estado: "SP", cidade: "São Carlos", tipo: "Pública", area: "Ciências Biológicas"},
+            {name: "UFSCar - Universidade Federal de São Carlos", estado: "SP", cidade: "São Carlos", tipo: "Pública", area: "Engenharia"},
+            {name: "UFSCar - Universidade Federal de São Carlos", estado: "SP", cidade: "São Carlos", tipo: "Pública", area: "Medicina"},
+            {name: "UFSM - Universidade Federal de Santa Maria", estado: "RS", cidade: "Santa Maria", tipo: "Pública", area: "Medicina Veterinária"},
+            {name: "UFSM - Universidade Federal de Santa Maria", estado: "RS", cidade: "Santa Maria", tipo: "Pública", area: "Engenharia"},
+            {name: "UFG - Universidade Federal de Goiás", estado: "GO", cidade: "Goiânia", tipo: "Pública", area: "Medicina"},
+            {name: "UFG - Universidade Federal de Goiás", estado: "GO", cidade: "Goiânia", tipo: "Pública", area: "Direito"},
+            {name: "UFG - Universidade Federal de Goiás", estado: "GO", cidade: "Goiânia", tipo: "Pública", area: "Engenharia"},
+            {name: "UFPA - Universidade Federal do Pará", estado: "PA", cidade: "Belém", tipo: "Pública", area: "Ciências Biológicas"},
+            {name: "UFPA - Universidade Federal do Pará", estado: "PA", cidade: "Belém", tipo: "Pública", area: "Medicina"},
+            {name: "UFPA - Universidade Federal do Pará", estado: "PA", cidade: "Belém", tipo: "Pública", area: "Engenharia"},
+            {name: "UFF - Universidade Federal Fluminense", estado: "RJ", cidade: "Niterói", tipo: "Pública", area: "Direito"},
+            {name: "UFF - Universidade Federal Fluminense", estado: "RJ", cidade: "Niterói", tipo: "Pública", area: "Medicina"},
+            {name: "UFF - Universidade Federal Fluminense", estado: "RJ", cidade: "Niterói", tipo: "Pública", area: "Administração"},
+            {name: "UFRN - Universidade Federal do Rio Grande do Norte", estado: "RN", cidade: "Natal", tipo: "Pública", area: "Psicologia"},
+            {name: "UFRN - Universidade Federal do Rio Grande do Norte", estado: "RN", cidade: "Natal", tipo: "Pública", area: "Medicina"},
+            {name: "UFRN - Universidade Federal do Rio Grande do Norte", estado: "RN", cidade: "Natal", tipo: "Pública", area: "Engenharia"},
+            {name: "UFES - Universidade Federal do Espírito Santo", estado: "ES", cidade: "Vitória", tipo: "Pública", area: "Engenharia"},
+            {name: "UFES - Universidade Federal do Espírito Santo", estado: "ES", cidade: "Vitória", tipo: "Pública", area: "Medicina"},
+            {name: "UFES - Universidade Federal do Espírito Santo", estado: "ES", cidade: "Vitória", tipo: "Pública", area: "Direito"},
+            {name: "UFPel - Universidade Federal de Pelotas", estado: "RS", cidade: "Pelotas", tipo: "Pública", area: "Medicina Veterinária"},
+            {name: "UFPel - Universidade Federal de Pelotas", estado: "RS", cidade: "Pelotas", tipo: "Pública", area: "Medicina"},
+            {name: "UFMS - Universidade Federal de Mato Grosso do Sul", estado: "MS", cidade: "Campo Grande", tipo: "Pública", area: "Agronomia"},
+            {name: "UFMS - Universidade Federal de Mato Grosso do Sul", estado: "MS", cidade: "Campo Grande", tipo: "Pública", area: "Medicina"},
+            {name: "UFMS - Universidade Federal de Mato Grosso do Sul", estado: "MS", cidade: "Campo Grande", tipo: "Pública", area: "Direito"},
+            {name: "UFLA - Universidade Federal de Lavras", estado: "MG", cidade: "Lavras", tipo: "Pública", area: "Agronomia"},
+            {name: "UFLA - Universidade Federal de Lavras", estado: "MG", cidade: "Lavras", tipo: "Pública", area: "Medicina Veterinária"},
+            {name: "UFLA - Universidade Federal de Lavras", estado: "MG", cidade: "Lavras", tipo: "Pública", area: "Engenharia"},
+            {name: "UFJF - Universidade Federal de Juiz de Fora", estado: "MG", cidade: "Juiz de Fora", tipo: "Pública", area: "Educação"},
+            {name: "UFJF - Universidade Federal de Juiz de Fora", estado: "MG", cidade: "Juiz de Fora", tipo: "Pública", area: "Medicina"},
+            {name: "UFJF - Universidade Federal de Juiz de Fora", estado: "MG", cidade: "Juiz de Fora", tipo: "Pública", area: "Farmácia"},
+            {name: "PUC-Rio - Pontifícia Universidade Católica do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Privada", area: "Design"},
+            {name: "PUC-Rio - Pontifícia Universidade Católica do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Privada", area: "Direito"},
+            {name: "PUC-Rio - Pontifícia Universidade Católica do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Privada", area: "Engenharia"},
+            {name: "PUC-SP - Pontifícia Universidade Católica de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Direito"},
+            {name: "PUC-SP - Pontifícia Universidade Católica de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Psicologia"},
+            {name: "PUC-SP - Pontifícia Universidade Católica de São Paulo", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Economia"},
+            {name: "PUC-RS - Pontifícia Universidade Católica do Rio Grande do Sul", estado: "RS", cidade: "Porto Alegre", tipo: "Privada", area: "Medicina"},
+            {name: "PUC-RS - Pontifícia Universidade Católica do Rio Grande do Sul", estado: "RS", cidade: "Porto Alegre", tipo: "Privada", area: "Direito"},
+            {name: "PUC-RS - Pontifícia Universidade Católica do Rio Grande do Sul", estado: "RS", cidade: "Porto Alegre", tipo: "Privada", area: "Engenharia"},
+            {name: "PUC Minas - Pontifícia Universidade Católica de Minas Gerais", estado: "MG", cidade: "Belo Horizonte", tipo: "Privada", area: "Engenharia"},
+            {name: "PUC Minas - Pontifícia Universidade Católica de Minas Gerais", estado: "MG", cidade: "Belo Horizonte", tipo: "Privada", area: "Direito"},
+            {name: "PUC Minas - Pontifícia Universidade Católica de Minas Gerais", estado: "MG", cidade: "Belo Horizonte", tipo: "Privada", area: "Administração"},
+            {name: "UNIFOR - Universidade de Fortaleza", estado: "CE", cidade: "Fortaleza", tipo: "Privada", area: "Administração"},
+            {name: "UNIFOR - Universidade de Fortaleza", estado: "CE", cidade: "Fortaleza", tipo: "Privada", area: "Medicina"},
+            {name: "UNIFOR - Universidade de Fortaleza", estado: "CE", cidade: "Fortaleza", tipo: "Privada", area: "Direito"},
+            {name: "Mackenzie - Universidade Presbiteriana Mackenzie", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Arquitetura"},
+            {name: "Mackenzie - Universidade Presbiteriana Mackenzie", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Engenharia"},
+            {name: "Mackenzie - Universidade Presbiteriana Mackenzie", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Direito"},
+            {name: "FGV - Fundação Getúlio Vargas", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Administração"},
+            {name: "FGV - Fundação Getúlio Vargas", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Economia"},
+            {name: "FGV - Fundação Getúlio Vargas", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Privada", area: "Direito"},
+            {name: "UERJ - Universidade do Estado do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Pública", area: "Medicina"},
+            {name: "UERJ - Universidade do Estado do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Pública", area: "Direito"},
+            {name: "UERJ - Universidade do Estado do Rio de Janeiro", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Pública", area: "Engenharia"},
+            {name: "UNEMAT - Universidade do Estado de Mato Grosso", estado: "MT", cidade: "Cáceres", tipo: "Pública", area: "Pedagogia"},
+            {name: "UFMT - Universidade Federal de Mato Grosso", estado: "MT", cidade: "Cuiabá", tipo: "Pública", area: "Agronomia"},
+            {name: "UFMT - Universidade Federal de Mato Grosso", estado: "MT", cidade: "Cuiabá", tipo: "Pública", area: "Medicina"},
+            {name: "UFMT - Universidade Federal de Mato Grosso", estado: "MT", cidade: "Cuiabá", tipo: "Pública", area: "Direito"},
+            {name: "UFAL - Universidade Federal de Alagoas", estado: "AL", cidade: "Maceió", tipo: "Pública", area: "Medicina"},
+            {name: "UFAL - Universidade Federal de Alagoas", estado: "AL", cidade: "Maceió", tipo: "Pública", area: "Direito"},
+            {name: "UFAL - Universidade Federal de Alagoas", estado: "AL", cidade: "Maceió", tipo: "Pública", area: "Engenharia"},
+            {name: "UFPB - Universidade Federal da Paraíba", estado: "PB", cidade: "João Pessoa", tipo: "Pública", area: "Direito"},
+            {name: "UFPB - Universidade Federal da Paraíba", estado: "PB", cidade: "João Pessoa", tipo: "Pública", area: "Medicina"},
+            {name: "UFPB - Universidade Federal da Paraíba", estado: "PB", cidade: "João Pessoa", tipo: "Pública", area: "Engenharia"},
+            {name: "UFS - Universidade Federal de Sergipe", estado: "SE", cidade: "Aracaju", tipo: "Pública", area: "Medicina"},
+            {name: "UFS - Universidade Federal de Sergipe", estado: "SE", cidade: "Aracaju", tipo: "Pública", area: "Direito"},
+            {name: "UFS - Universidade Federal de Sergipe", estado: "SE", cidade: "Aracaju", tipo: "Pública", area: "Engenharia"},
+            {name: "UFPI - Universidade Federal do Piauí", estado: "PI", cidade: "Teresina", tipo: "Pública", area: "Medicina"},
+            {name: "UFPI - Universidade Federal do Piauí", estado: "PI", cidade: "Teresina", tipo: "Pública", area: "Direito"},
+            {name: "UFPI - Universidade Federal do Piauí", estado: "PI", cidade: "Teresina", tipo: "Pública", area: "Engenharia"},
+            {name: "UFMA - Universidade Federal do Maranhão", estado: "MA", cidade: "São Luís", tipo: "Pública", area: "Medicina"},
+            {name: "UFMA - Universidade Federal do Maranhão", estado: "MA", cidade: "São Luís", tipo: "Pública", area: "Direito"},
+            {name: "UFMA - Universidade Federal do Maranhão", estado: "MA", cidade: "São Luís", tipo: "Pública", area: "Engenharia"},
+            {name: "UFT - Universidade Federal do Tocantins", estado: "TO", cidade: "Palmas", tipo: "Pública", area: "Agronomia"},
+            {name: "UFT - Universidade Federal do Tocantins", estado: "TO", cidade: "Palmas", tipo: "Pública", area: "Medicina"},
+            {name: "UFT - Universidade Federal do Tocantins", estado: "TO", cidade: "Palmas", tipo: "Pública", area: "Engenharia"},
+            {name: "UFAM - Universidade Federal do Amazonas", estado: "AM", cidade: "Manaus", tipo: "Pública", area: "Engenharia Florestal"},
+            {name: "UFAM - Universidade Federal do Amazonas", estado: "AM", cidade: "Manaus", tipo: "Pública", area: "Medicina"},
+            {name: "UFAM - Universidade Federal do Amazonas", estado: "AM", cidade: "Manaus", tipo: "Pública", area: "Direito"},
+            {name: "UFAC - Universidade Federal do Acre", estado: "AC", cidade: "Rio Branco", tipo: "Pública", area: "Medicina"},
+            {name: "UFAC - Universidade Federal do Acre", estado: "AC", cidade: "Rio Branco", tipo: "Pública", area: "Direito"},
+            {name: "UFAC - Universidade Federal do Acre", estado: "AC", cidade: "Rio Branco", tipo: "Pública", area: "Agronomia"},
+            {name: "UFRR - Universidade Federal de Roraima", estado: "RR", cidade: "Boa Vista", tipo: "Pública", area: "Agronomia"},
+            {name: "UFRR - Universidade Federal de Roraima", estado: "RR", cidade: "Boa Vista", tipo: "Pública", area: "Medicina"},
+            {name: "UFRR - Universidade Federal de Roraima", estado: "RR", cidade: "Boa Vista", tipo: "Pública", area: "Direito"},
+            {name: "UFRA - Universidade Federal Rural da Amazônia", estado: "PA", cidade: "Belém", tipo: "Pública", area: "Medicina Veterinária"},
+            {name: "UFRA - Universidade Federal Rural da Amazônia", estado: "PA", cidade: "Belém", tipo: "Pública", area: "Agronomia"},
+            {name: "UFRPE - Universidade Federal Rural de Pernambuco", estado: "PE", cidade: "Recife", tipo: "Pública", area: "Agronomia"},
+            {name: "UFRPE - Universidade Federal Rural de Pernambuco", estado: "PE", cidade: "Recife", tipo: "Pública", area: "Medicina Veterinária"},
+            {name: "UFRPE - Universidade Federal Rural de Pernambuco", estado: "PE", cidade: "Recife", tipo: "Pública", area: "Zootecnia"},
+            {name: "UFRRJ - Universidade Federal Rural do Rio de Janeiro", estado: "RJ", cidade: "Seropédica", tipo: "Pública", area: "Medicina Veterinária"},
+            {name: "UFRRJ - Universidade Federal Rural do Rio de Janeiro", estado: "RJ", cidade: "Seropédica", tipo: "Pública", area: "Agronomia"},
+            {name: "UFRRJ - Universidade Federal Rural do Rio de Janeiro", estado: "RJ", cidade: "Seropédica", tipo: "Pública", area: "Zootecnia"},
+            {name: "UFABC - Universidade Federal do ABC", estado: "SP", cidade: "Santo André", tipo: "Pública", area: "Engenharia"},
+            {name: "UFABC - Universidade Federal do ABC", estado: "SP", cidade: "Santo André", tipo: "Pública", area: "Ciência da Computação"},
+            {name: "UFCSPA - Universidade Federal de Ciências da Saúde de Porto Alegre", estado: "RS", cidade: "Porto Alegre", tipo: "Pública", area: "Medicina"},
+            {name: "UFCSPA - Universidade Federal de Ciências da Saúde de Porto Alegre", estado: "RS", cidade: "Porto Alegre", tipo: "Pública", area: "Enfermagem"},
+            {name: "UFTM - Universidade Federal do Triângulo Mineiro", estado: "MG", cidade: "Uberaba", tipo: "Pública", area: "Medicina"},
+            {name: "UFTM - Universidade Federal do Triângulo Mineiro", estado: "MG", cidade: "Uberaba", tipo: "Pública", area: "Fisioterapia"},
+            {name: "ESPM - Escola Superior de Propaganda e Marketing", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Publicidade"},
+            {name: "ESPM - Escola Superior de Propaganda e Marketing", estado: "RJ", cidade: "Rio de Janeiro", tipo: "Privada", area: "Marketing"},
+            {name: "Insper - Instituto de Ensino e Pesquisa", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Administração"},
+            {name: "Insper - Instituto de Ensino e Pesquisa", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Economia"},
+            {name: "Insper - Instituto de Ensino e Pesquisa", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Engenharia"},
+            {name: "FAAP - Fundação Armando Álvares Penteado", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Artes"},
+            {name: "FAAP - Fundação Armando Álvares Penteado", estado: "SP", cidade: "São Paulo", tipo: "Privada", area: "Administração"},
+            {name: "UFOP - Universidade Federal de Ouro Preto", estado: "MG", cidade: "Ouro Preto", tipo: "Pública", area: "Engenharia"},
+            {name: "UFOP - Universidade Federal de Ouro Preto", estado: "MG", cidade: "Ouro Preto", tipo: "Pública", area: "Farmácia"},
+            {name: "UFCG - Universidade Federal de Campina Grande", estado: "PB", cidade: "Campina Grande", tipo: "Pública", area: "Engenharia"},
+            {name: "UFCG - Universidade Federal de Campina Grande", estado: "PB", cidade: "Campina Grande", tipo: "Pública", area: "Ciência da Computação"},
+            {name: "UEL - Universidade Estadual de Londrina", estado: "PR", cidade: "Londrina", tipo: "Pública", area: "Medicina"},
+            {name: "UEL - Universidade Estadual de Londrina", estado: "PR", cidade: "Londrina", tipo: "Pública", area: "Arquitetura"},
+            {name: "UEM - Universidade Estadual de Maringá", estado: "PR", cidade: "Maringá", tipo: "Pública", area: "Engenharia"},
+            {name: "UEM - Universidade Estadual de Maringá", estado: "PR", cidade: "Maringá", tipo: "Pública", area: "Medicina"},
+            {name: "UENF - Universidade Estadual do Norte Fluminense", estado: "RJ", cidade: "Campos dos Goytacazes", tipo: "Pública", area: "Engenharia"},
+            {name: "UDESC - Universidade do Estado de Santa Catarina", estado: "SC", cidade: "Florianópolis", tipo: "Pública", area: "Design"},
+            {name: "UDESC - Universidade do Estado de Santa Catarina", estado: "SC", cidade: "Florianópolis", tipo: "Pública", area: "Arquitetura"}
+        ];
+
+        const estados = [...new Set(universities.map(u => u.estado))].sort();
+        const areas = [...new Set(universities.map(u => u.area))].sort();
+
+        // Popular filtros e formulário
+        function populateSelects() {
+            const filterEstado = document.getElementById('filter-estado');
+            const formEstado = document.getElementById('estado-form');
+            const filterArea = document.getElementById('filter-area');
+            const areaInteresse = document.getElementById('area-interesse');
+
+            estados.forEach(estado => {
+                filterEstado.innerHTML += `<option value="${estado}">${estado}</option>`;
+                formEstado.innerHTML += `<option value="${estado}">${estado}</option>`;
+            });
+
+            areas.forEach(area => {
+                filterArea.innerHTML += `<option value="${area}">${area}</option>`;
+                areaInteresse.innerHTML += `<option value="${area}">${area}</option>`;
+            });
+        }
+
+        // Filtrar universidades
+        function filterUniversities() {
+            const estadoFilter = document.getElementById('filter-estado').value;
+            const tipoFilter = document.getElementById('filter-tipo').value;
+            const areaFilter = document.getElementById('filter-area').value;
+
+            let filtered = universities.filter(u => {
+                return (!estadoFilter || u.estado === estadoFilter) &&
+                       (!tipoFilter || u.tipo === tipoFilter) &&
+                       (!areaFilter || u.area === areaFilter);
+            });
+
+            displayUniversities(filtered);
+        }
+
+        // Exibir universidades
+        function displayUniversities(list = universities) {
+            const tbody = document.getElementById('universities-tbody');
+            tbody.innerHTML = '';
+
+            list.forEach(uni => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${uni.name}</strong></td>
+                        <td>${uni.estado}</td>
+                        <td>${uni.cidade}</td>
+                        <td><span class="badge badge-${uni.tipo.toLowerCase()}">${uni.tipo}</span></td>
+                        <td>${uni.area}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Navegação entre seções
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Enviar formulário
+        function submitForm(e) {
+            e.preventDefault();
+            
+            const formData = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                estado: document.getElementById('estado-form').value,
+                cidade: document.getElementById('cidade').value,
+                area: document.getElementById('area-interesse').value
+            };
+
+            const message = document.getElementById('form-message');
+            message.className = 'message success';
+            message.textContent = `Obrigado, ${formData.nome}! Seu cadastro foi enviado com sucesso. Em breve você receberá dicas personalizadas de faculdades em ${formData.cidade}/${formData.estado} na área de ${formData.area}.`;
+            
+            document.getElementById('interest-form').reset();
+            
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 5000);
+        }
+
+        // JOGO FLAPPY BIRD
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let player = { 
+            x: 100, 
+            y: 250, 
+            width: 40, 
+            height: 40, 
+            velocity: 0,
+            gravity: 0.125,
+            jumpStrength: -5
+        };
+        
+        let score = 0;
+        let highScore = 0;
+        let gameRunning = false;
+        let gameStarted = false;
+        let pipes = [];
+        let frameCount = 0;
+        let diplomas = [];
+
+        const pipeGap = 260;
+        const pipeWidth = 60;
+        const pipeSpeed = 2;
+
+        function drawPlayer() {
+            // Desenhar corpo do estudante
+            ctx.save();
+            ctx.translate(player.x + player.width/2, player.y + player.height/2);
+            ctx.rotate(Math.min(player.velocity * 0.05, Math.PI/4));
+            ctx.fillStyle = '#2a9d8f';
+            ctx.fillRect(-player.width/2, -player.height/2, player.width, player.height);
+            
+            // Chapéu de formatura
+            ctx.fillStyle = '#1a1a1a';
+            ctx.fillRect(-player.width/2 - 5, -player.height/2 - 15, player.width + 10, 8);
+            ctx.fillRect(-player.width/2 + 8, -player.height/2 - 20, 24, 5);
+            
+            // Borla
+            ctx.fillStyle = '#f4a261';
+            ctx.fillRect(player.width/2 + 3, -player.height/2 - 18, 2, 10);
+            ctx.beginPath();
+            ctx.arc(player.width/2 + 4, -player.height/2 - 8, 4, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Rosto
+            ctx.fillStyle = '#ffd7a8';
+            ctx.fillRect(-player.width/2 + 8, -player.height/2 + 8, 24, 20);
+            
+            // Olhos
+            ctx.fillStyle = '#000';
+            ctx.beginPath();
+            ctx.arc(-player.width/2 + 15, -player.height/2 + 15, 2, 0, Math.PI * 2);
+            ctx.arc(-player.width/2 + 25, -player.height/2 + 15, 2, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.restore();
+        }
+
+        function createPipe() {
+            const minHeight = 50;
+            const maxHeight = canvas.height - pipeGap - minHeight;
+            const height = Math.floor(Math.random() * (maxHeight - minHeight)) + minHeight;
+            
+            return {
+                x: canvas.width,
+                topHeight: height,
+                bottomY: height + pipeGap,
+                scored: false
+            };
+        }
+
+        function createDiploma(pipeX) {
+            return {
+                x: pipeX + pipeWidth/2 - 15,
+                y: Math.random() * (canvas.height - 100) + 50,
+                width: 30,
+                height: 30,
+                collected: false
+            };
+        }
+
+        function drawPipes() {
+            pipes.forEach((pipe, index) => {
+                // Tubo superior
+                ctx.fillStyle = '#5e503f';
+                ctx.fillRect(pipe.x, 0, pipeWidth, pipe.topHeight);
+                ctx.strokeStyle = '#4a3f35';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(pipe.x, 0, pipeWidth, pipe.topHeight);
+                
+                // Tampa superior
+                ctx.fillStyle = '#6b5d4f';
+                ctx.fillRect(pipe.x - 5, pipe.topHeight - 25, pipeWidth + 10, 25);
+                ctx.strokeRect(pipe.x - 5, pipe.topHeight - 25, pipeWidth + 10, 25);
+                
+                // Tubo inferior
+                ctx.fillStyle = '#5e503f';
+                ctx.fillRect(pipe.x, pipe.bottomY, pipeWidth, canvas.height - pipe.bottomY);
+                ctx.strokeRect(pipe.x, pipe.bottomY, pipeWidth, canvas.height - pipe.bottomY);
+                
+                // Tampa inferior
+                ctx.fillStyle = '#6b5d4f';
+                ctx.fillRect(pipe.x - 5, pipe.bottomY, pipeWidth + 10, 25);
+                ctx.strokeRect(pipe.x - 5, pipe.bottomY, pipeWidth + 10, 25);
+                
+                pipe.x -= pipeSpeed;
+                
+                // Verificar pontuação
+                if (!pipe.scored && pipe.x + pipeWidth < player.x) {
+                    score++;
+                    pipe.scored = true;
+                    document.getElementById('score').textContent = `Pontuação: ${score} | Recorde: ${highScore}`;
+                }
+                
+                // Remover tubos fora da tela
+                if (pipe.x + pipeWidth < 0) {
+                    pipes.splice(index, 1);
+                }
+                
+                // Detectar colisão
+                if (player.x + player.width > pipe.x && player.x < pipe.x + pipeWidth) {
+                    if (player.y < pipe.topHeight || player.y + player.height > pipe.bottomY) {
+                        endGame();
+                    }
+                }
+            });
+        }
+
+        function drawDiplomas() {
+            diplomas.forEach((diploma, index) => {
+                if (!diploma.collected) {
+                    // Brilho
+                    ctx.fillStyle = 'rgba(255, 215, 0, 0.3)';
+                    ctx.beginPath();
+                    ctx.arc(diploma.x + 15, diploma.y + 15, 20, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Diploma
+                    ctx.fillStyle = '#f4a261';
+                    ctx.fillRect(diploma.x, diploma.y, diploma.width, diploma.height);
+                    ctx.strokeStyle = '#e76f51';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(diploma.x, diploma.y, diploma.width, diploma.height);
+                    
+                    // Símbolo
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 20px Arial';
+                    ctx.fillText('📜', diploma.x + 5, diploma.y + 23);
+                    
+                    diploma.x -= pipeSpeed;
+                    
+                    // Verificar coleta
+                    if (player.x < diploma.x + diploma.width &&
+                        player.x + player.width > diploma.x &&
+                        player.y < diploma.y + diploma.height &&
+                        player.y + player.height > diploma.y) {
+                        diploma.collected = true;
+                        score += 5;
+                        document.getElementById('score').textContent = `Pontuação: ${score} | Recorde: ${highScore}`;
+                    }
+                    
+                    if (diploma.x + diploma.width < 0) {
+                        diplomas.splice(index, 1);
+                    }
+                }
+            });
+        }
+
+        function drawBackground() {
+            // Céu com gradiente
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#87ceeb');
+            gradient.addColorStop(1, '#b0e0e6');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Nuvens simples
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+            const cloudOffset = (frameCount * 0.5) % canvas.width;
+            for (let i = 0; i < 3; i++) {
+                const x = (i * 300 - cloudOffset) % canvas.width;
+                ctx.beginPath();
+                ctx.arc(x, 80 + i * 60, 30, 0, Math.PI * 2);
+                ctx.arc(x + 25, 80 + i * 60, 35, 0, Math.PI * 2);
+                ctx.arc(x + 50, 80 + i * 60, 30, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function gameLoop() {
+            if (!gameRunning) return;
+            
+            frameCount++;
+            
+            drawBackground();
+            
+            // Física do jogador
+            player.velocity += player.gravity;
+            player.y += player.velocity;
+            
+            // Limites da tela
+            if (player.y + player.height > canvas.height) {
+                player.y = canvas.height - player.height;
+                endGame();
+            }
+            if (player.y < 0) {
+                player.y = 0;
+                player.velocity = 0;
+            }
+            
+            drawPipes();
+            drawDiplomas();
+            drawPlayer();
+            
+            // Criar novos tubos
+            if (frameCount % 130 === 0) {
+                pipes.push(createPipe());
+                if (Math.random() < 0.6) {
+                    diplomas.push(createDiploma(canvas.width));
+                }
+            }
+            
+            requestAnimationFrame(gameLoop);
+        }
+
+        function flap() {
+            if (!gameRunning && !gameStarted) {
+                startGame();
+            }
+            if (gameRunning) {
+                player.velocity = player.jumpStrength;
+            }
+        }
+
+        function startGame() {
+            gameRunning = true;
+            gameStarted = true;
+            player.y = 250;
+            player.velocity = 0;
+            gameLoop();
+        }
+
+        function endGame() {
+            gameRunning = false;
+            if (score > highScore) {
+                highScore = score;
+            }
+            setTimeout(() => {
+                alert(`Game Over! 🎓\n\nPontuação: ${score}\nRecorde: ${highScore}\n\nClique em Reiniciar para jogar novamente!`);
+            }, 100);
+        }
+
+        function restartGame() {
+            score = 0;
+            pipes = [];
+            diplomas = [];
+            frameCount = 0;
+            player.y = 250;
+            player.velocity = 0;
+            gameRunning = false;
+            gameStarted = false;
+            document.getElementById('score').textContent = `Pontuação: 0 | Recorde: ${highScore}`;
+            
+            // Desenhar tela inicial
+            drawBackground();
+            drawPlayer();
+            
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRect(200, 180, 400, 150);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('🎓 FLAPPY GRADUATE 🎓', canvas.width/2, 220);
+            ctx.font = '18px Arial';
+            ctx.fillText('Clique em "Voar" ou pressione ESPAÇO', canvas.width/2, 260);
+            ctx.fillText('para começar!', canvas.width/2, 290);
+            ctx.textAlign = 'left';
+        }
+
+        canvas.addEventListener('click', flap);
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                flap();
+            }
+        });
+
+        // Enviar questionário
+        function submitQuiz(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            const message = document.getElementById('quiz-message');
+            message.className = 'message success';
+            message.textContent = `Obrigado por responder o questionário! Com base nas suas respostas, vamos preparar recomendações personalizadas de faculdades e cursos que melhor atendem seu perfil. Em breve você receberá essas informações!`;
+            
+            document.getElementById('future-quiz-form').reset();
+            
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 6000);
+        }
+
+        // Inicialização
+        populateSelects();
+        displayUniversities();
+        gameLoop();
+    </script>
+</body>
+</html>
